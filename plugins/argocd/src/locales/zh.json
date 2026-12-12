@@ -1,0 +1,187 @@
+{
+  "navigation": {
+    "group": "Argo CD"
+  },
+  "resources": {
+    "applications": "应用",
+    "application": "应用",
+    "applicationSets": "应用集",
+    "applicationSet": "应用集",
+    "appProjects": "项目",
+    "appProject": "项目"
+  },
+  "columns": {
+    "application": "Argo CD"
+  },
+  "sections": {
+    "overview": "概览",
+    "resources": "资源",
+    "lastSync": "上次同步",
+    "history": "历史",
+    "yaml": "YAML",
+    "events": "事件",
+    "status": "状态",
+    "lastOperation": "上次操作",
+    "syncPolicy": "同步策略",
+    "sources": "来源",
+    "images": "镜像",
+    "externalUrls": "外部链接"
+  },
+  "fields": {
+    "name": "名称",
+    "namespace": "命名空间",
+    "kind": "类型",
+    "project": "项目",
+    "sync": "同步",
+    "health": "健康",
+    "status": "状态",
+    "source": "来源",
+    "sourceCount": "{{count}} 个来源",
+    "revision": "版本",
+    "destination": "目标",
+    "destinations": "目标",
+    "autoSync": "自动同步",
+    "lastSync": "上次同步",
+    "reconciledAt": "上次比较",
+    "phase": "阶段",
+    "initiatedBy": "发起者",
+    "automated": "自动",
+    "started": "开始",
+    "finished": "结束",
+    "message": "消息",
+    "syncOptions": "同步选项",
+    "retry": "重试",
+    "retryLimit": "最多 {{count}} 次",
+    "repository": "仓库",
+    "pathOrChart": "路径或 Chart",
+    "ref": "引用 \"{{ref}}\"",
+    "targetRevision": "目标版本",
+    "syncedRevision": "已同步版本",
+    "wave": "波次",
+    "result": "结果",
+    "id": "ID",
+    "deployed": "部署时间",
+    "duration": "耗时",
+    "seconds": "{{count}} 秒",
+    "description": "描述",
+    "sourceRepos": "源仓库",
+    "generators": "生成器",
+    "healthMessage": "健康原因",
+    "parentApp": "管理者",
+    "scope": "范围",
+    "underSecond": "< 1 秒"
+  },
+  "sync": {
+    "synced": "已同步",
+    "outOfSync": "未同步",
+    "unknown": "未知",
+    "syncing": "同步中"
+  },
+  "health": {
+    "healthy": "健康",
+    "progressing": "进行中",
+    "suspended": "已暂停",
+    "degraded": "降级",
+    "missing": "缺失",
+    "unknown": "未知"
+  },
+  "autoSync": {
+    "on": "开启",
+    "off": "关闭",
+    "prune": "清理",
+    "selfHeal": "自愈"
+  },
+  "actions": {
+    "refresh": "刷新",
+    "refreshing": "刷新中…",
+    "refreshHint": "重新比较实际状态与目标版本。",
+    "hardRefresh": "强制刷新",
+    "hardRefreshHint": "不使用缓存重新生成清单后再比较。",
+    "refreshRequested": "已请求刷新 {{name}}。",
+    "refreshFailed": "无法请求刷新。",
+    "sync": "同步",
+    "syncing": "同步中…",
+    "syncRequested": "已开始同步 {{name}}。",
+    "syncFailed": "无法开始同步。",
+    "terminate": "终止",
+    "terminateRequested": "正在终止 {{name}} 的操作。",
+    "terminateFailed": "无法终止操作。",
+    "operationRunning": "已有操作正在进行。",
+    "openInArgo": "在 Argo CD 中打开",
+    "cancel": "取消",
+    "refreshApp": "刷新应用"
+  },
+  "syncDialog": {
+    "title": "同步 {{name}}",
+    "description": "Argo CD 会按目标版本应用每个来源。同步由应用控制器执行，并遵循项目限制。",
+    "prune": "清理",
+    "pruneHint": "删除来源中已不存在的资源。",
+    "options": "应用中的同步选项：{{options}}"
+  },
+  "notice": {
+    "operationFailed": "上次操作失败：{{message}}"
+  },
+  "resourcesTab": {
+    "healthNote": "Argo CD 不在应用中保存各资源的健康状态（resourceHealthSource: appTree）。请打开资源查看其状态。",
+    "prune": "待清理",
+    "hook": "钩子",
+    "needsAttention": "需要关注",
+    "cause": "导致应用当前健康状态的资源",
+    "healthNoteCause": "Argo CD 不在应用中保存各资源的健康状态（resourceHealthSource: appTree）。被 Argo CD 指为应用健康状态原因的资源已标出并排在最前；请打开资源查看其状态。"
+  },
+  "history": {
+    "empty": "尚无部署记录。",
+    "partialNote": "Argo CD 的历史只记录完整同步，因此这次部分同步不会出现在历史中。",
+    "dryRunNote": "试运行不会做任何修改，也不会记录在历史中。",
+    "latestPartial": "最近一次同步（{{revision}}，{{when}}，由 {{by}} 发起）未列出：它只同步了所选资源，而 Argo CD 在此只记录完整同步。",
+    "latestDryRun": "最近一次操作（{{when}}，由 {{by}} 发起）是试运行，Argo CD 不会在此记录。"
+  },
+  "list": {
+    "synced": "已同步：{{count}}",
+    "outOfSync": "未同步：{{count}}",
+    "unhealthy": "不健康：{{count}}",
+    "total": "共 {{count}} 个",
+    "filterOutOfSync": "未同步",
+    "filterUnhealthy": "不健康",
+    "empty": "没有找到资源。",
+    "noneMatching": "没有符合筛选条件的资源。",
+    "unavailable": "Argo CD 不可用",
+    "missingCrd": "当前集群缺少以下 CustomResourceDefinition。",
+    "installationGuide": "Argo CD 入门指南"
+  },
+  "appSet": {
+    "ok": "正常",
+    "error": "错误"
+  },
+  "trackedTab": {
+    "title": "Argo CD",
+    "notManaged": "Argo CD 未管理此资源。",
+    "appMissing": "此资源由 Argo CD 应用 {{name}} 管理，但你无权查看或它已不存在。",
+    "managedBy": "管理者",
+    "resourceSync": "此资源",
+    "notInApp": "未在应用中列出",
+    "appSync": "应用同步",
+    "appHealth": "应用健康",
+    "driftNote": "在这里做的修改会保留到下次从 Git 同步，应用会显示为未同步。持久修改请改应用的来源。",
+    "selfHealNote": "已开启自愈：Argo CD 会撤销在这里做的修改，使其与应用来源一致。"
+  },
+  "settings": {
+    "title": "Argo CD",
+    "url": "Argo CD 地址",
+    "urlHint": "Argo CD 网页界面的地址，用于“在 Argo CD 中打开”链接。留空则不显示。",
+    "urlInvalid": "请输入 http:// 或 https:// 地址。",
+    "save": "保存"
+  },
+  "common": {
+    "yes": "是",
+    "no": "否",
+    "none": "无",
+    "loading": "加载中…"
+  },
+  "lastSyncTab": {
+    "none": "此应用尚未执行过任何操作。",
+    "full": "全部资源",
+    "partial": "仅所选资源（{{count}} 个）",
+    "hook": "{{type}} 钩子：{{phase}}"
+  }
+}
