@@ -1,0 +1,131 @@
+{
+  "navigation": {
+    "group": "External Secrets"
+  },
+  "resources": {
+    "externalSecrets": "外部密钥",
+    "externalSecret": "外部密钥",
+    "clusterExternalSecrets": "集群外部密钥",
+    "clusterExternalSecret": "集群外部密钥",
+    "secretStores": "密钥存储",
+    "secretStore": "密钥存储",
+    "clusterSecretStores": "集群密钥存储",
+    "clusterSecretStore": "集群密钥存储",
+    "pushSecrets": "推送密钥",
+    "pushSecret": "推送密钥"
+  },
+  "sections": {
+    "overview": "概览",
+    "yaml": "YAML",
+    "events": "事件",
+    "sync": "同步",
+    "target": "目标 Secret",
+    "sources": "来源",
+    "data": "数据",
+    "dataFrom": "批量数据来源",
+    "provisioned": "已创建的命名空间",
+    "failedNamespaces": "失败的命名空间",
+    "usedBy": "使用者"
+  },
+  "fields": {
+    "name": "名称",
+    "namespace": "命名空间",
+    "namespaces": "命名空间",
+    "namespaceSelectors": "命名空间选择器",
+    "status": "状态",
+    "type": "类型",
+    "reason": "原因",
+    "message": "消息",
+    "lastTransition": "最近变更",
+    "source": "来源",
+    "defaultSource": "默认存储",
+    "targetSecret": "目标 Secret",
+    "sourceSecret": "源 Secret",
+    "refresh": "刷新",
+    "refreshTime": "刷新时间",
+    "lastSync": "上次同步",
+    "nextSync": "下次同步",
+    "forceSync": "强制同步",
+    "creationPolicy": "创建策略",
+    "deletionPolicy": "删除策略",
+    "updatePolicy": "更新策略",
+    "template": "模板",
+    "immutable": "不可变",
+    "secretKey": "Secret 键",
+    "remoteKey": "远端键",
+    "property": "属性",
+    "version": "版本",
+    "externalSecretName": "外部密钥名称",
+    "provisioned": "已创建",
+    "failedNamespaces": "失败",
+    "provider": "提供方",
+    "capabilities": "能力",
+    "usedBy": "使用者",
+    "stores": "存储",
+    "validationInterval": "校验间隔",
+    "retries": "重试",
+    "allowedNamespaces": "允许的命名空间"
+  },
+  "status": {
+    "ready": "就绪",
+    "notReady": "未就绪",
+    "unknown": "未知",
+    "deleting": "删除中"
+  },
+  "conditions": {
+    "title": "状态条件",
+    "empty": "尚未上报状态条件。"
+  },
+  "refresh": {
+    "createdOnce": "仅创建时",
+    "onChange": "变更时",
+    "once": "一次（间隔为 0）",
+    "every": "每 {{interval}}",
+    "noSchedule": "未计划"
+  },
+  "forceSync": {
+    "action": "强制同步",
+    "running": "同步中…",
+    "hint": "让 External Secrets Operator 立即从提供方重新获取数据。",
+    "requested": "已请求同步 {{name}}。",
+    "failed": "无法请求同步。",
+    "blockedCreatedOnce": "刷新策略为 CreatedOnce：ESO 不会再同步此外部密钥。",
+    "blockedZeroInterval": "刷新间隔为 0：ESO 只同步过一次，并会忽略之后的注解变更。设置刷新间隔或使用 OnChange 策略后才能再次同步。"
+  },
+  "list": {
+    "ready": "就绪：{{count}}",
+    "failing": "失败：{{count}}",
+    "total": "共 {{count}} 个",
+    "failingOnly": "仅看失败",
+    "empty": "没有找到资源。",
+    "noneFailing": "没有失败的资源。",
+    "unavailable": "External Secrets Operator 不可用",
+    "missingCrd": "当前集群缺少以下 CustomResourceDefinition。",
+    "installationGuide": "External Secrets Operator 安装指南"
+  },
+  "store": {
+    "seconds": "{{count}} 秒",
+    "allNamespaces": "所有命名空间",
+    "unused": "没有外部密钥使用此存储。"
+  },
+  "push": {
+    "wholeSecret": "整个 Secret"
+  },
+  "secretTab": {
+    "title": "External Secrets",
+    "managedBy": "管理者",
+    "overwritten": "此 Secret 由 External Secrets Operator 写入，手动修改会在下次同步时被覆盖。",
+    "notManaged": "没有外部密钥写入此 Secret。",
+    "ownerMissing": "此 Secret 属于外部密钥 {{name}}，但你无权查看或它已不存在。",
+    "pushedBy": "推送到提供方的推送密钥"
+  },
+  "actions": {
+    "refresh": "刷新"
+  },
+  "common": {
+    "yes": "是",
+    "no": "否",
+    "none": "无",
+    "loading": "加载中…"
+  }
+}

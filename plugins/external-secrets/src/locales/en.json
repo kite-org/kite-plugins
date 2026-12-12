@@ -1,0 +1,131 @@
+{
+  "navigation": {
+    "group": "External Secrets"
+  },
+  "resources": {
+    "externalSecrets": "External Secrets",
+    "externalSecret": "External Secret",
+    "clusterExternalSecrets": "Cluster External Secrets",
+    "clusterExternalSecret": "Cluster External Secret",
+    "secretStores": "Secret Stores",
+    "secretStore": "Secret Store",
+    "clusterSecretStores": "Cluster Secret Stores",
+    "clusterSecretStore": "Cluster Secret Store",
+    "pushSecrets": "Push Secrets",
+    "pushSecret": "Push Secret"
+  },
+  "sections": {
+    "overview": "Overview",
+    "yaml": "YAML",
+    "events": "Events",
+    "sync": "Sync",
+    "target": "Target Secret",
+    "sources": "Sources",
+    "data": "Data",
+    "dataFrom": "Data From",
+    "provisioned": "Provisioned namespaces",
+    "failedNamespaces": "Failed namespaces",
+    "usedBy": "Used by"
+  },
+  "fields": {
+    "name": "Name",
+    "namespace": "Namespace",
+    "namespaces": "Namespaces",
+    "namespaceSelectors": "Namespace selectors",
+    "status": "Status",
+    "type": "Type",
+    "reason": "Reason",
+    "message": "Message",
+    "lastTransition": "Last transition",
+    "source": "Source",
+    "defaultSource": "Default store",
+    "targetSecret": "Target Secret",
+    "sourceSecret": "Source Secret",
+    "refresh": "Refresh",
+    "refreshTime": "Refresh time",
+    "lastSync": "Last sync",
+    "nextSync": "Next sync",
+    "forceSync": "Force sync",
+    "creationPolicy": "Creation policy",
+    "deletionPolicy": "Deletion policy",
+    "updatePolicy": "Update policy",
+    "template": "Template",
+    "immutable": "Immutable",
+    "secretKey": "Secret key",
+    "remoteKey": "Remote key",
+    "property": "Property",
+    "version": "Version",
+    "externalSecretName": "External Secret name",
+    "provisioned": "Provisioned",
+    "failedNamespaces": "Failed",
+    "provider": "Provider",
+    "capabilities": "Capabilities",
+    "usedBy": "Used by",
+    "stores": "Stores",
+    "validationInterval": "Validation interval",
+    "retries": "Retries",
+    "allowedNamespaces": "Allowed namespaces"
+  },
+  "status": {
+    "ready": "Ready",
+    "notReady": "Not ready",
+    "unknown": "Unknown",
+    "deleting": "Deleting"
+  },
+  "conditions": {
+    "title": "Conditions",
+    "empty": "No conditions reported yet."
+  },
+  "refresh": {
+    "createdOnce": "Created once",
+    "onChange": "On change",
+    "once": "Once (interval 0)",
+    "every": "Every {{interval}}",
+    "noSchedule": "Not scheduled"
+  },
+  "forceSync": {
+    "action": "Force sync",
+    "running": "Syncing…",
+    "hint": "Ask External Secrets Operator to fetch the values from the provider again now.",
+    "requested": "Sync requested for {{name}}.",
+    "failed": "Unable to request a sync.",
+    "blockedCreatedOnce": "Refresh policy CreatedOnce: ESO never syncs this External Secret again.",
+    "blockedZeroInterval": "Refresh interval 0: ESO synced this External Secret once and ignores later annotation changes. Set a refresh interval or the OnChange policy to sync it again."
+  },
+  "list": {
+    "ready": "Ready: {{count}}",
+    "failing": "Failing: {{count}}",
+    "total": "Total: {{count}}",
+    "failingOnly": "Failing only",
+    "empty": "No resources found.",
+    "noneFailing": "Nothing is failing.",
+    "unavailable": "External Secrets Operator is not available",
+    "missingCrd": "This cluster does not have the CustomResourceDefinition below.",
+    "installationGuide": "External Secrets Operator installation guide"
+  },
+  "store": {
+    "seconds": "{{count}} s",
+    "allNamespaces": "All namespaces",
+    "unused": "No External Secrets use this store."
+  },
+  "push": {
+    "wholeSecret": "Whole Secret"
+  },
+  "secretTab": {
+    "title": "External Secrets",
+    "managedBy": "Managed by",
+    "overwritten": "External Secrets Operator writes this Secret. Manual changes are overwritten on the next sync.",
+    "notManaged": "No External Secret writes this Secret.",
+    "ownerMissing": "This Secret belongs to External Secret {{name}}, which you cannot see or no longer exists.",
+    "pushedBy": "Pushed to providers by"
+  },
+  "actions": {
+    "refresh": "Refresh"
+  },
+  "common": {
+    "yes": "Yes",
+    "no": "No",
+    "none": "None",
+    "loading": "Loading…"
+  }
+}
