@@ -1,0 +1,76 @@
+{
+  "dashboard": {
+    "title": "Flux CD",
+    "menu": "Dashboard",
+    "messages": "Latest messages",
+    "events": "Latest events",
+    "notInstalled": "Flux is not installed in this cluster."
+  },
+  "resources": {
+    "kustomizations": "Kustomizations",
+    "helmreleases": "Helm Releases",
+    "sources": "Sources"
+  },
+  "status": {
+    "failed": "Failed",
+    "progressing": "In progress",
+    "suspended": "Suspended",
+    "ready": "Ready",
+    "noStatus": "No status"
+  },
+  "actions": {
+    "refresh": "Refresh",
+    "reconcile": "Reconcile",
+    "reconciling": "Reconciling…",
+    "reconcileRequested": "Reconciliation requested",
+    "suspend": "Suspend",
+    "suspended": "Reconciliation suspended",
+    "resume": "Resume",
+    "resumed": "Reconciliation resumed",
+    "failed": "The change could not be applied"
+  },
+  "sections": {
+    "overview": "Overview",
+    "yaml": "YAML",
+    "events": "Events",
+    "history": "History",
+    "conditions": "Conditions",
+    "dependsOn": "Dependencies",
+    "inventory": "Managed objects",
+    "releaseHistory": "Release history"
+  },
+  "fields": {
+    "name": "Name",
+    "namespace": "Namespace",
+    "kind": "Kind",
+    "status": "Status",
+    "source": "Source",
+    "revision": "Revision",
+    "appliedRevision": "Applied revision",
+    "attemptedRevision": "Attempted revision",
+    "chart": "Chart",
+    "version": "Version",
+    "appVersion": "App version",
+    "release": "Release revision",
+    "lastDeployed": "Last deployed",
+    "message": "Message",
+    "reason": "Reason",
+    "type": "Type",
+    "object": "Object",
+    "group": "API group",
+    "time": "Time",
+    "lastTransition": "Last transition",
+    "created": "Created",
+    "path": "Path",
+    "prune": "Prune",
+    "interval": "Interval",
+    "targetNamespace": "Target namespace"
+  },
+  "common": {
+    "yes": "Yes",
+    "no": "No",
+    "empty": "Nothing to show",
+    "loading": "Loading…",
+    "outdated": "outdated"
+  }
+}
