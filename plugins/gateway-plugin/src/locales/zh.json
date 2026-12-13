@@ -4,6 +4,10 @@
     "gateway": "Gateway",
     "httproutes": "HTTPRoutes",
     "httproute": "HTTPRoute",
+    "backendtlspolicies": "BackendTLSPolicies",
+    "backendtlspolicy": "BackendTLSPolicy",
+    "referencegrants": "ReferenceGrants",
+    "referencegrant": "ReferenceGrant",
     "pods": "Pods"
   },
   "fields": {
@@ -28,7 +32,11 @@
     "headers": "请求头",
     "queryParams": "查询参数",
     "weight": "权重",
-    "age": "运行时间"
+    "age": "运行时间",
+    "group": "API 组",
+    "sectionName": "Section 名称",
+    "caCertificates": "CA 证书",
+    "subjectAltNames": "主题备用名称"
   },
   "sections": {
     "listeners": "监听器",
@@ -42,7 +50,13 @@
     "matches": "匹配规则",
     "filters": "过滤器",
     "overview": "概览",
-    "yaml": "YAML"
+    "yaml": "YAML",
+    "targets": "目标资源",
+    "validation": "验证",
+    "options": "选项",
+    "ancestors": "上级资源",
+    "from": "来源",
+    "to": "目标"
   },
   "status": {
     "ready": "就绪",
@@ -62,7 +76,8 @@
     "none": "无",
     "noStatus": "尚未上报状态。",
     "loading": "加载中…",
-    "noPods": "暂无 Pod"
+    "noPods": "暂无 Pod",
+    "all": "全部"
   },
   "apply": {
     "title": "创建 {{resource}}",

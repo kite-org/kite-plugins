@@ -8,6 +8,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@kite-dev/plugin-sdk/ui'
+import { Link } from 'react-router-dom'
 
 import { useTranslation } from '../i18n'
 import {
@@ -15,6 +16,7 @@ import {
   resources,
   type GatewayResource,
   type ObjectReference,
+  type ReferenceGrant,
   type ResourceType,
 } from '../resources'
 import styles from '../style.module.css'
@@ -70,19 +72,70 @@ export function ParentReference({
   )
 }
 
-export function Status({ resource }: { resource: GatewayResource }) {
-  const { t } = useTranslation()
-  const conditions =
-    resource.kind === 'Gateway'
-      ? (resource.status?.conditions?.filter(
+const coreResourcePaths: Record<string, string> = {
+  Service: 'services',
+  Secret: 'secrets',
+  ConfigMap: 'configmaps',
+}
+
+export function ResourceReferenceLink({
+  reference,
+  namespace,
+}: {
+  reference: { group: string; kind: string; name: string }
+  namespace: string
+}) {
+  const path =
+    reference.group === '' ? coreResourcePaths[reference.kind] : undefined
+  if (!path) return reference.name
+  return (
+    <Link
+      className={styles.link}
+      to={`/${path}/${encodeURIComponent(namespace)}/${encodeURIComponent(reference.name)}`}
+    >
+      {reference.name}
+    </Link>
+  )
+}
+
+function statusConditions(
+  resource: Exclude<GatewayResource, ReferenceGrant>
+): MetaV1.Condition[] {
+  switch (resource.kind) {
+    case 'Gateway':
+      return (
+        resource.status?.conditions?.filter(
           (condition) => condition.type === 'Programmed'
-        ) ?? [])
-      : (resource.status?.parents?.flatMap(
+        ) ?? []
+      )
+    case 'HTTPRoute':
+      return (
+        resource.status?.parents?.flatMap(
           (parent) =>
             parent.conditions?.filter(
               (condition) => condition.type === 'Accepted'
             ) ?? []
-        ) ?? [])
+        ) ?? []
+      )
+    case 'BackendTLSPolicy':
+      return (
+        resource.status?.ancestors?.flatMap(
+          (ancestor) =>
+            ancestor.conditions?.filter((condition) =>
+              ['Accepted', 'ResolvedRefs'].includes(condition.type)
+            ) ?? []
+        ) ?? []
+      )
+  }
+}
+
+export function Status({
+  resource,
+}: {
+  resource: Exclude<GatewayResource, ReferenceGrant>
+}) {
+  const { t } = useTranslation()
+  const conditions = statusConditions(resource)
   const current =
     conditions.length > 0 &&
     conditions.every(
