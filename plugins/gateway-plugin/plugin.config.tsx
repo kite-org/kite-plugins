@@ -26,6 +26,22 @@ export default definePlugin({
       icon: 'IconRoute',
       order: 4,
     },
+    {
+      id: 'backendtlspolicies',
+      parent: 'core:traffic',
+      label: label('resources.backendtlspolicies'),
+      resource: resources.backendtlspolicies.reference,
+      icon: 'IconLock',
+      order: 5,
+    },
+    {
+      id: 'referencegrants',
+      parent: 'core:traffic',
+      label: label('resources.referencegrants'),
+      resource: resources.referencegrants.reference,
+      icon: 'IconKey',
+      order: 6,
+    },
   ],
   resources: [
     {
@@ -37,6 +53,16 @@ export default definePlugin({
       ...resources.httproutes.reference,
       list: <ResourceList type="httproutes" />,
       detail: <ResourceDetail type="httproutes" />,
+    },
+    {
+      ...resources.backendtlspolicies.reference,
+      list: <ResourceList type="backendtlspolicies" />,
+      detail: <ResourceDetail type="backendtlspolicies" />,
+    },
+    {
+      ...resources.referencegrants.reference,
+      list: <ResourceList type="referencegrants" />,
+      detail: <ResourceDetail type="referencegrants" />,
     },
   ],
 })

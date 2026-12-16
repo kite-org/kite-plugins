@@ -6,6 +6,7 @@ import { useTranslation } from '../i18n'
 import {
   group,
   resources,
+  type BackendTLSPolicy,
   type Gateway,
   type GatewayResource,
   type HTTPRoute,
@@ -13,24 +14,52 @@ import {
 import styles from '../style.module.css'
 import { ParentReference, ResourceLink, Section, Status } from './common'
 
-function GatewayRoutes({ gateway }: { gateway: Gateway }) {
+function routesToGateway(route: HTTPRoute, gateway: Gateway) {
+  return route.spec.parentRefs?.some(
+    (parent) =>
+      (parent.group ?? group) === group &&
+      (parent.kind ?? 'Gateway') === 'Gateway' &&
+      parent.name === gateway.metadata.name &&
+      (parent.namespace ?? route.metadata.namespace) ===
+        gateway.metadata.namespace
+  )
+}
+
+// Policies select a port by name while routes use port numbers, so this matches
+// on the Service only.
+function routesToPolicyTarget(route: HTTPRoute, policy: BackendTLSPolicy) {
+  return route.spec.rules?.some((rule) =>
+    rule.backendRefs?.some(
+      (backend) =>
+        (backend.namespace ?? route.metadata.namespace) ===
+          policy.metadata.namespace &&
+        policy.spec.targetRefs.some(
+          (target) =>
+            target.group === (backend.group ?? '') &&
+            target.kind === (backend.kind ?? 'Service') &&
+            target.name === backend.name
+        )
+    )
+  )
+}
+
+function RelatedRoutes({ resource }: { resource: Gateway | BackendTLSPolicy }) {
   const { t } = useTranslation()
   const query = useResources<HTTPRoute>(resources.httproutes.reference, {
     namespace: '_all',
   })
   const routes = query.data?.filter((route) =>
-    route.spec.parentRefs?.some(
-      (parent) =>
-        (parent.group ?? group) === group &&
-        (parent.kind ?? 'Gateway') === 'Gateway' &&
-        parent.name === gateway.metadata.name &&
-        (parent.namespace ?? route.metadata.namespace) ===
-          gateway.metadata.namespace
-    )
+    resource.kind === 'Gateway'
+      ? routesToGateway(route, resource)
+      : routesToPolicyTarget(route, resource)
   )
   return (
     <ResourceTable
-      id="gateway-routes"
+      id={
+        resource.kind === 'Gateway'
+          ? 'gateway-routes'
+          : 'backendtlspolicy-routes'
+      }
       resourceName={t('resources.httproutes')}
       data={routes}
       isLoading={query.isLoading}
@@ -66,7 +95,9 @@ function GatewayRoutes({ gateway }: { gateway: Gateway }) {
 
 export function Relations({ resource }: { resource: GatewayResource }) {
   const { t } = useTranslation()
-  if (resource.kind === 'Gateway') return <GatewayRoutes gateway={resource} />
+  if (resource.kind === 'ReferenceGrant') return null
+  if (resource.kind !== 'HTTPRoute')
+    return <RelatedRoutes resource={resource} />
   const namespace = resource.metadata.namespace!
   return (
     <div className={styles.stack}>

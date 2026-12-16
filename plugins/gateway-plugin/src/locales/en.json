@@ -4,6 +4,10 @@
     "gateway": "Gateway",
     "httproutes": "HTTP Routes",
     "httproute": "HTTPRoute",
+    "backendtlspolicies": "Backend TLS Policies",
+    "backendtlspolicy": "BackendTLSPolicy",
+    "referencegrants": "Reference Grants",
+    "referencegrant": "ReferenceGrant",
     "pods": "Pods"
   },
   "fields": {
@@ -28,7 +32,11 @@
     "headers": "Headers",
     "queryParams": "Query parameters",
     "weight": "Weight",
-    "age": "Age"
+    "age": "Age",
+    "group": "Group",
+    "sectionName": "Section name",
+    "caCertificates": "CA certificates",
+    "subjectAltNames": "Subject alternative names"
   },
   "sections": {
     "listeners": "Listeners",
@@ -42,7 +50,13 @@
     "matches": "Matches",
     "filters": "Filters",
     "overview": "Overview",
-    "yaml": "YAML"
+    "yaml": "YAML",
+    "targets": "Targets",
+    "validation": "Validation",
+    "options": "Options",
+    "ancestors": "Ancestors",
+    "from": "From",
+    "to": "To"
   },
   "status": {
     "ready": "Ready",
@@ -62,7 +76,8 @@
     "none": "None",
     "noStatus": "No status reported yet.",
     "loading": "Loading…",
-    "noPods": "No pods found"
+    "noPods": "No pods found",
+    "all": "All"
   },
   "apply": {
     "title": "Create {{resource}}",
