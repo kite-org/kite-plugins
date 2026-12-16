@@ -627,10 +627,9 @@
 
 .destRow {
   display: grid;
-  grid-template-columns: minmax(120px, 1.2fr) minmax(120px, 1fr) minmax(
-      100px,
-      1fr
-    ) 48px auto;
+  grid-template-columns:
+    minmax(120px, 1.2fr) minmax(120px, 1fr) minmax(100px, 1fr)
+    48px auto;
   gap: 0.5rem;
   align-items: center;
 }
