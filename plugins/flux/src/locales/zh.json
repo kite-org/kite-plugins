@@ -1,0 +1,76 @@
+{
+  "dashboard": {
+    "title": "Flux CD",
+    "menu": "仪表盘",
+    "messages": "最新消息",
+    "events": "最新事件",
+    "notInstalled": "此集群未安装 Flux。"
+  },
+  "resources": {
+    "kustomizations": "Kustomizations",
+    "helmreleases": "Helm Releases",
+    "sources": "源"
+  },
+  "status": {
+    "failed": "失败",
+    "progressing": "进行中",
+    "suspended": "已暂停",
+    "ready": "就绪",
+    "noStatus": "无状态"
+  },
+  "actions": {
+    "refresh": "刷新",
+    "reconcile": "协调",
+    "reconciling": "协调中…",
+    "reconcileRequested": "已请求协调",
+    "suspend": "暂停",
+    "suspended": "已暂停协调",
+    "resume": "恢复",
+    "resumed": "已恢复协调",
+    "failed": "无法应用更改"
+  },
+  "sections": {
+    "overview": "概览",
+    "yaml": "YAML",
+    "events": "事件",
+    "history": "历史",
+    "conditions": "状况",
+    "dependsOn": "依赖项",
+    "inventory": "托管对象",
+    "releaseHistory": "发布历史"
+  },
+  "fields": {
+    "name": "名称",
+    "namespace": "命名空间",
+    "kind": "类型",
+    "status": "状态",
+    "source": "源",
+    "revision": "修订版本",
+    "appliedRevision": "已应用的修订版本",
+    "attemptedRevision": "尝试的修订版本",
+    "chart": "Chart",
+    "version": "版本",
+    "appVersion": "应用版本",
+    "release": "发布修订号",
+    "lastDeployed": "上次部署",
+    "message": "消息",
+    "reason": "原因",
+    "type": "类型",
+    "object": "对象",
+    "group": "API 组",
+    "time": "时间",
+    "lastTransition": "上次转换",
+    "created": "创建时间",
+    "path": "路径",
+    "prune": "清理",
+    "interval": "间隔",
+    "targetNamespace": "目标命名空间"
+  },
+  "common": {
+    "yes": "是",
+    "no": "否",
+    "empty": "暂无内容",
+    "loading": "加载中…",
+    "outdated": "已过期"
+  }
+}
