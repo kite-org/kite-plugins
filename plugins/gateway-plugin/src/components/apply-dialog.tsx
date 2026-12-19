@@ -16,6 +16,59 @@ import { useTranslation } from '../i18n'
 import { resources, type ResourceType } from '../resources'
 import styles from '../style.module.css'
 
+const templates: Record<ResourceType, { name: string; spec: string }> = {
+  gateways: {
+    name: 'example-gateway',
+    spec: `  gatewayClassName: example-class
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80
+`,
+  },
+  httproutes: {
+    name: 'example-route',
+    spec: `  parentRefs:
+    - name: example-gateway
+  hostnames:
+    - example.com
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: example-service
+          port: 80
+`,
+  },
+  backendtlspolicies: {
+    name: 'example-backend-tls',
+    spec: `  targetRefs:
+    - group: ""
+      kind: Service
+      name: example-service
+  validation:
+    hostname: example.com
+    caCertificateRefs:
+      - group: ""
+        kind: ConfigMap
+        name: example-ca
+`,
+  },
+  referencegrants: {
+    name: 'example-grant',
+    spec: `  from:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      namespace: example-namespace
+  to:
+    - group: ""
+      kind: Service
+`,
+  },
+}
+
 export function ApplyDialog({
   type,
   onClose,
@@ -28,34 +81,13 @@ export function ApplyDialog({
   const { t } = useTranslation()
   const { namespace } = useNamespace()
   const [yaml, setYaml] = useState(
-    () => `apiVersion: gateway.networking.k8s.io/v1
+    () => `apiVersion: ${resources[type].apiVersion}
 kind: ${resources[type].kind}
 metadata:
-  name: example-${type === 'gateways' ? 'gateway' : 'route'}
+  name: ${templates[type].name}
   namespace: ${JSON.stringify(namespace && namespace !== '_all' && !namespace.includes(',') ? namespace : 'default')}
 spec:
-${
-  type === 'gateways'
-    ? `  gatewayClassName: example-class
-  listeners:
-    - name: http
-      protocol: HTTP
-      port: 80
-`
-    : `  parentRefs:
-    - name: example-gateway
-  hostnames:
-    - example.com
-  rules:
-    - matches:
-        - path:
-            type: PathPrefix
-            value: /
-      backendRefs:
-        - name: example-service
-          port: 80
-`
-}`
+${templates[type].spec}`
   )
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<string>()

@@ -9,6 +9,7 @@ import {
 } from '@kite-dev/plugin-sdk/ui'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 
+import { BackendTLSPolicyDetails } from '../components/backend-tls-policy'
 import {
   Conditions,
   ParentReference,
@@ -16,6 +17,7 @@ import {
   Status,
 } from '../components/common'
 import { GatewayPods } from '../components/gateway-pods'
+import { ReferenceGrantDetails } from '../components/reference-grant'
 import { Relations } from '../components/relations'
 import { useTranslation } from '../i18n'
 import {
@@ -42,7 +44,14 @@ function Overview({
       metadata={resource.metadata}
       relatedResources={null}
       fields={[
-        { label: t('fields.status'), value: <Status resource={resource} /> },
+        ...(resource.kind === 'ReferenceGrant'
+          ? []
+          : [
+              {
+                label: t('fields.status'),
+                value: <Status resource={resource} />,
+              },
+            ]),
         ...(resource.kind === 'Gateway'
           ? [
               {
@@ -57,16 +66,25 @@ function Overview({
                     .join(', ') || '—',
               },
             ]
-          : [
+          : []),
+        ...(resource.kind === 'HTTPRoute'
+          ? [
               {
                 label: t('fields.hostnames'),
                 value: resource.spec.hostnames?.join(', ') || '*',
               },
-            ]),
+            ]
+          : []),
       ]}
     >
       <div className={styles.stack}>
-        {resource.kind === 'Gateway' ? (
+        {resource.kind === 'BackendTLSPolicy' && (
+          <BackendTLSPolicyDetails policy={resource} />
+        )}
+        {resource.kind === 'ReferenceGrant' && (
+          <ReferenceGrantDetails grant={resource} />
+        )}
+        {resource.kind === 'Gateway' && (
           <>
             <GatewayPods gateway={resource} />
             <Section title={t('sections.conditions')}>
@@ -137,7 +155,8 @@ function Overview({
               ))}
             </Section>
           </>
-        ) : (
+        )}
+        {resource.kind === 'HTTPRoute' && (
           <>
             <Section title={t('sections.parents')}>
               <div className={styles.stack}>
@@ -270,13 +289,21 @@ export default function ResourceDetail({ type }: { type: ResourceType }) {
             <Overview key={refreshKey} type={type} resource={resource} />
           ),
         },
-        {
-          value: 'related',
-          label: t('sections.related'),
-          content: ({ resource, refreshKey }) => (
-            <Relations key={refreshKey} resource={resource} />
-          ),
-        },
+        ...(type === 'referencegrants'
+          ? []
+          : [
+              {
+                value: 'related',
+                label: t('sections.related'),
+                content: ({
+                  resource,
+                  refreshKey,
+                }: {
+                  resource: GatewayResource
+                  refreshKey: number
+                }) => <Relations key={refreshKey} resource={resource} />,
+              },
+            ]),
         {
           value: 'yaml',
           label: t('sections.yaml'),
