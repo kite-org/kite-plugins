@@ -1,20 +1,22 @@
 # Gateway API
 
-Manage Kubernetes Gateways and HTTPRoutes in Kite. The plugin adds **Gateways** and **HTTP Routes** to the **Traffic** sidebar group. Both menus open Kite's CRD pages, where the plugin supplies the list and detail views. Resource links use the same CRD URLs.
+Manage Kubernetes Gateways, HTTPRoutes, BackendTLSPolicies, and ReferenceGrants in Kite. The plugin adds **Gateways**, **HTTP Routes**, **Backend TLS Policies**, and **Reference Grants** to the **Traffic** sidebar group. The menus open Kite's CRD pages, where the plugin supplies the list and detail views. Resource links use the same CRD URLs.
 
 ## Features
 
 - Search resource tables, select namespaces, and refresh automatically.
 - Inspect Gateway classes, addresses, listeners, TLS certificate references, conditions, and attached routes.
 - Inspect HTTPRoute hostnames, parent Gateways, matches, filters, backend references, and weights.
+- Inspect BackendTLSPolicy targets, validation settings, CA certificates, and conditions, and find the HTTPRoutes that use the target Services.
+- Inspect which namespaces and kinds a ReferenceGrant allows to reference which resources.
 - Create resources from YAML templates; view, edit, clone, and delete resources.
 - View events and operation history, including the YAML saved before and after a change.
 
 ## Requirements
 
 - Kite 0.16.0 or later, with the plugin SDK's resource view support.
-- Gateway API CRDs and a Gateway controller installed in the cluster.
-- Kite permissions to read the corresponding `gateways.gateway.networking.k8s.io` and `httproutes.gateway.networking.k8s.io` resources. Mutations require the corresponding write permissions.
+- Gateway API CRDs and a Gateway controller installed in the cluster. BackendTLSPolicy is part of the standard channel since Gateway API 1.4; its YAML template uses `v1`. The ReferenceGrant template uses `v1beta1`.
+- Kite permissions to read the corresponding `gateways`, `httproutes`, `backendtlspolicies`, and `referencegrants` resources in the `gateway.networking.k8s.io` API group. Mutations require the corresponding write permissions.
 
 GatewayClass and Service references must point to resources configured in your cluster. The plugin does not install a Gateway controller or Gateway API CRDs. Gateway APIs are accessed through Kite's standard CRD endpoints, using your current cluster and permissions.
 
@@ -28,7 +30,7 @@ pnpm --filter 'gateway-plugin...' run build
 pnpm --filter gateway-plugin run pack
 ```
 
-The archive is written to `plugins/gateway-plugin/gateway-plugin-0.1.0.tar.gz`. Install it from **Plugin management → Install from file**. The plugin uses `packages/plugin-sdk` through `workspace:^`; the build command above includes that dependency.
+The archive is written to `plugins/gateway-plugin/gateway-plugin-0.2.0.tar.gz`. Install it from **Plugin management → Install from file**. The plugin uses `packages/plugin-sdk` through `workspace:^`; the build command above includes that dependency.
 
 For local catalog development:
 
