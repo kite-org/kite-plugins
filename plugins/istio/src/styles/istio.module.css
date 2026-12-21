@@ -1,0 +1,679 @@
+.page {
+  --istio-ok: #23845b;
+  --istio-warn: #a66a09;
+  --istio-bar-stable: color-mix(in oklab, var(--foreground) 24%, transparent);
+  --istio-bar-canary: var(--primary);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+  padding-bottom: 4rem;
+  font-size: 0.84rem;
+}
+
+:global(.dark) .page {
+  --istio-ok: #4ade80;
+  --istio-warn: #fbbf24;
+}
+
+.pageHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.pageTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.pageDesc {
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  margin-top: 0.15rem;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* Restrained monochrome-first KPI strip */
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (max-width: 1180px) {
+  .kpiGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .kpiGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.kpiCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.875rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+
+.kpiTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.kpiLabel {
+  font-size: 0.78rem;
+  color: var(--muted-foreground);
+}
+
+.kpiValue {
+  font-size: 1.375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.kpiMeta {
+  font-size: 0.76rem;
+  color: var(--muted-foreground);
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  flex-wrap: wrap;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--muted-foreground);
+}
+
+.dotOk {
+  background: var(--istio-ok);
+}
+
+.dotWarn {
+  background: var(--istio-warn);
+}
+
+.dotErr {
+  background: var(--destructive);
+}
+
+.statusText {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.textOk {
+  color: var(--istio-ok);
+}
+
+.textWarn {
+  color: var(--istio-warn);
+}
+
+.textErr {
+  color: var(--destructive);
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 0.875rem;
+  align-items: start;
+}
+
+.grid2Eq {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.875rem;
+  align-items: start;
+}
+
+@media (max-width: 1380px) {
+  .grid2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .grid2Eq {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.card {
+  padding: 0;
+  gap: 0;
+  box-shadow: none;
+  border-radius: 0.5rem;
+  border-color: color-mix(in oklab, var(--border) 85%, transparent);
+  overflow: hidden;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.cardTitle {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.cardSub {
+  font-size: 0.76rem;
+  color: var(--muted-foreground);
+  margin-top: 0.125rem;
+}
+
+.cardBody {
+  padding: 0.875rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.tableScroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.825rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  padding: 0.55rem 0.875rem;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table th {
+  background: color-mix(in oklab, var(--muted) 65%, transparent);
+  color: var(--muted-foreground);
+  font-weight: 500;
+  font-size: 0.76rem;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+}
+
+.table td {
+  border-bottom: 1px solid color-mix(in oklab, var(--border) 75%, transparent);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table tbody tr:hover td {
+  background: color-mix(in oklab, var(--muted) 40%, transparent);
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.76rem;
+}
+
+.muted {
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
+}
+
+.link {
+  color: var(--primary);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Understated semantic badge overrides (never loud rainbow) */
+.badgeGreen {
+  background: color-mix(in oklab, var(--istio-ok) 10%, transparent);
+  color: var(--istio-ok);
+  border-color: color-mix(in oklab, var(--istio-ok) 25%, transparent);
+}
+
+.badgeBlue {
+  background: color-mix(in oklab, var(--primary) 10%, transparent);
+  color: var(--primary);
+  border-color: color-mix(in oklab, var(--primary) 25%, transparent);
+}
+
+.badgeAmber {
+  background: color-mix(in oklab, var(--istio-warn) 10%, transparent);
+  color: var(--istio-warn);
+  border-color: color-mix(in oklab, var(--istio-warn) 25%, transparent);
+}
+
+.badgeRed {
+  background: color-mix(in oklab, var(--destructive) 10%, transparent);
+  color: var(--destructive);
+  border-color: color-mix(in oklab, var(--destructive) 25%, transparent);
+}
+
+.badgePurple {
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+  border-color: var(--border);
+}
+
+.diagItem {
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid color-mix(in oklab, var(--border) 75%, transparent);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.diagItem:last-child {
+  border-bottom: none;
+}
+
+.diagTitle {
+  font-weight: 500;
+  font-size: 0.84rem;
+  margin: 0.2rem 0 0.1rem;
+}
+
+.diagDetail {
+  font-size: 0.77rem;
+  color: var(--muted-foreground);
+}
+
+.toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 2rem;
+  height: 1.125rem;
+  border-radius: 999px;
+  background: var(--border);
+  border: none;
+  padding: 2px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.toggleOn {
+  background: var(--primary);
+}
+
+.toggle:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.toggleKnob {
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 0.15s;
+}
+
+.toggleOn .toggleKnob {
+  transform: translateX(0.875rem);
+}
+
+.segControl {
+  display: inline-flex;
+  background: var(--muted);
+  border-radius: 0.45rem;
+  padding: 2px;
+  gap: 2px;
+}
+
+.segBtn {
+  border: none;
+  background: transparent;
+  color: var(--muted-foreground);
+  padding: 0.275rem 0.625rem;
+  border-radius: 0.35rem;
+  font-size: 0.77rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.segBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.segBtnActive {
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+/* Canary Weight Bar (thin, restrained) */
+.weightBar {
+  height: 0.375rem;
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+  background: var(--muted);
+}
+
+.sliderRow {
+  display: grid;
+  grid-template-columns: minmax(110px, 150px) 1fr 56px;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.rangeInput {
+  width: 100%;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.policyFlow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.45rem;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--muted) 45%, transparent);
+  font-size: 0.78rem;
+}
+
+.kvRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.8125rem;
+  padding: 0.2rem 0;
+}
+
+.kvKey {
+  color: var(--muted-foreground);
+}
+
+.kvVal {
+  font-weight: 500;
+  text-align: right;
+}
+
+.metricStrip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+}
+
+.metricBox {
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 0.75rem 0.875rem;
+  background: var(--card);
+}
+
+.metricVal {
+  font-size: 1.2rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  margin-top: 0.125rem;
+}
+
+.configTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.5rem;
+}
+
+.configTab {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted-foreground);
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.configTab:hover {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+.configTabActive {
+  background: var(--secondary);
+  color: var(--foreground);
+  border-color: var(--border);
+  font-weight: 600;
+}
+
+/* Topology Canvas */
+.topoShell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background: var(--card);
+  height: calc(100vh - 14rem);
+  min-height: 480px;
+}
+
+@media (max-width: 960px) {
+  .topoShell {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+}
+
+.topoCanvas {
+  position: relative;
+  min-height: 460px;
+  background: var(--background);
+}
+
+.topoInspector {
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background: var(--card);
+  padding-bottom: 3rem;
+}
+
+/* Clean Kite resource-map style node: subtle 3px left accent, monochrome card */
+.topoNode {
+  width: 236px;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  border-left-width: 3px;
+  border-left-color: var(--border);
+  background: var(--card);
+  color: var(--foreground);
+  overflow: hidden;
+  font-size: 0.78rem;
+}
+
+.topoNodeBlue {
+  border-left-color: var(--primary);
+}
+
+.topoNodeGreen {
+  border-left-color: var(--istio-ok);
+}
+
+.topoNodeAmber {
+  border-left-color: var(--istio-warn);
+}
+
+.topoNodeRed {
+  border-left-color: var(--destructive);
+}
+
+.topoNodeSelected {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+.topoNodeError {
+  border-color: color-mix(in oklab, var(--destructive) 55%, var(--border));
+  border-left-color: var(--destructive);
+}
+
+.topoNodeHead {
+  padding: 0.3rem 0.625rem 0;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.topoNodeBody {
+  padding: 0.25rem 0.625rem 0.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.topoNodeTitle {
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 2.25rem 1rem;
+  text-align: center;
+  color: var(--muted-foreground);
+}
+
+.fieldLabel {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--muted-foreground);
+  margin-bottom: 0.3rem;
+}
+
+.formGrid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  align-items: end;
+}
+
+.formGrid4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  align-items: end;
+}
+
+.destRow {
+  display: grid;
+  grid-template-columns:
+    minmax(120px, 1.2fr) minmax(120px, 1fr) minmax(100px, 1fr)
+    48px auto;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.subsetRow {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.8fr) minmax(180px, 1.6fr) auto;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.routeSummaryRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0.625rem;
+  border-radius: 0.4rem;
+  border: 1px solid color-mix(in oklab, var(--border) 75%, transparent);
+  background: var(--background);
+}
+
+.collapseBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border: none;
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0.25rem 0;
+}
+
+.collapseBtn:hover {
+  color: var(--foreground);
+}
+
+@media (max-width: 900px) {
+  .formGrid3,
+  .formGrid4,
+  .destRow,
+  .subsetRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

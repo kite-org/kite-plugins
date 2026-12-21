@@ -22,6 +22,108 @@ export default function ResourceList({ type }: { type: ResourceType }) {
   const query = useResources<GatewayResource>(definition.reference, {
     refreshInterval,
   })
+  const typeColumns: Record<ResourceType, ColumnDef<GatewayResource>[]> = {
+    gateways: [
+      {
+        id: 'gatewayClass',
+        header: t('fields.gatewayClass'),
+        accessorFn: (resource) =>
+          resource.kind === 'Gateway' ? resource.spec.gatewayClassName : '',
+      },
+      {
+        id: 'addresses',
+        header: t('fields.addresses'),
+        accessorFn: (resource) =>
+          resource.kind === 'Gateway'
+            ? resource.status?.addresses?.map(({ value }) => value).join(', ')
+            : '',
+      },
+      {
+        id: 'listeners',
+        header: t('sections.listeners'),
+        accessorFn: (resource) =>
+          resource.kind === 'Gateway'
+            ? resource.spec.listeners
+                .map((listener) => `${listener.protocol}:${listener.port}`)
+                .join(', ')
+            : '',
+      },
+    ],
+    httproutes: [
+      {
+        id: 'hostnames',
+        header: t('fields.hostnames'),
+        accessorFn: (resource) =>
+          resource.kind === 'HTTPRoute'
+            ? resource.spec.hostnames?.join(', ') || '*'
+            : '',
+      },
+      {
+        id: 'parents',
+        header: t('sections.parents'),
+        accessorFn: (resource) =>
+          resource.kind === 'HTTPRoute'
+            ? resource.spec.parentRefs?.map(({ name }) => name).join(', ')
+            : '',
+      },
+    ],
+    backendtlspolicies: [
+      {
+        id: 'targets',
+        header: t('sections.targets'),
+        accessorFn: (resource) =>
+          resource.kind === 'BackendTLSPolicy'
+            ? resource.spec.targetRefs
+                .map(
+                  ({ kind, name, sectionName }) =>
+                    `${kind}/${name}${sectionName ? `:${sectionName}` : ''}`
+                )
+                .join(', ')
+            : '',
+      },
+      {
+        id: 'hostname',
+        header: t('fields.hostname'),
+        accessorFn: (resource) =>
+          resource.kind === 'BackendTLSPolicy'
+            ? resource.spec.validation.hostname
+            : '',
+      },
+      {
+        id: 'caCertificates',
+        header: t('fields.caCertificates'),
+        accessorFn: (resource) =>
+          resource.kind === 'BackendTLSPolicy'
+            ? resource.spec.validation.wellKnownCACertificates ||
+              resource.spec.validation.caCertificateRefs
+                ?.map(({ kind, name }) => `${kind}/${name}`)
+                .join(', ')
+            : '',
+      },
+    ],
+    referencegrants: [
+      {
+        id: 'from',
+        header: t('sections.from'),
+        accessorFn: (resource) =>
+          resource.kind === 'ReferenceGrant'
+            ? resource.spec.from
+                .map(({ kind, namespace }) => `${kind} (${namespace})`)
+                .join(', ')
+            : '',
+      },
+      {
+        id: 'to',
+        header: t('sections.to'),
+        accessorFn: (resource) =>
+          resource.kind === 'ReferenceGrant'
+            ? resource.spec.to
+                .map(({ kind, name }) => `${kind}/${name || '*'}`)
+                .join(', ')
+            : '',
+      },
+    ],
+  }
   const columns: ColumnDef<GatewayResource>[] = [
     {
       accessorKey: 'metadata.name',
@@ -35,58 +137,19 @@ export default function ResourceList({ type }: { type: ResourceType }) {
       ),
     },
     { accessorKey: 'metadata.namespace', header: t('fields.namespace') },
-    {
-      id: 'status',
-      header: t('fields.status'),
-      cell: ({ row }) => <Status resource={row.original} />,
-    },
-    ...(type === 'gateways'
-      ? [
-          {
-            id: 'gatewayClass',
-            header: t('fields.gatewayClass'),
-            accessorFn: (resource: GatewayResource) =>
-              resource.kind === 'Gateway' ? resource.spec.gatewayClassName : '',
-          },
-          {
-            id: 'addresses',
-            header: t('fields.addresses'),
-            accessorFn: (resource: GatewayResource) =>
-              resource.kind === 'Gateway'
-                ? resource.status?.addresses
-                    ?.map(({ value }) => value)
-                    .join(', ')
-                : '',
-          },
-          {
-            id: 'listeners',
-            header: t('sections.listeners'),
-            accessorFn: (resource: GatewayResource) =>
-              resource.kind === 'Gateway'
-                ? resource.spec.listeners
-                    .map((listener) => `${listener.protocol}:${listener.port}`)
-                    .join(', ')
-                : '',
-          },
-        ]
+    ...(type === 'referencegrants'
+      ? []
       : [
           {
-            id: 'hostnames',
-            header: t('fields.hostnames'),
-            accessorFn: (resource: GatewayResource) =>
-              resource.kind === 'HTTPRoute'
-                ? resource.spec.hostnames?.join(', ') || '*'
-                : '',
-          },
-          {
-            id: 'parents',
-            header: t('sections.parents'),
-            accessorFn: (resource: GatewayResource) =>
-              resource.kind === 'HTTPRoute'
-                ? resource.spec.parentRefs?.map(({ name }) => name).join(', ')
-                : '',
+            id: 'status',
+            header: t('fields.status'),
+            cell: ({ row }: { row: { original: GatewayResource } }) =>
+              row.original.kind === 'ReferenceGrant' ? null : (
+                <Status resource={row.original} />
+              ),
           },
         ]),
+    ...typeColumns[type],
     {
       accessorKey: 'metadata.creationTimestamp',
       header: t('fields.created'),
