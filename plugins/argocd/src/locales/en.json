@@ -1,0 +1,187 @@
+{
+  "navigation": {
+    "group": "Argo CD"
+  },
+  "resources": {
+    "applications": "Applications",
+    "application": "Application",
+    "applicationSets": "ApplicationSets",
+    "applicationSet": "ApplicationSet",
+    "appProjects": "Projects",
+    "appProject": "Project"
+  },
+  "columns": {
+    "application": "Argo CD"
+  },
+  "sections": {
+    "overview": "Overview",
+    "resources": "Resources",
+    "lastSync": "Last sync",
+    "history": "History",
+    "yaml": "YAML",
+    "events": "Events",
+    "status": "Status",
+    "lastOperation": "Last operation",
+    "syncPolicy": "Sync policy",
+    "sources": "Sources",
+    "images": "Images",
+    "externalUrls": "External URLs"
+  },
+  "fields": {
+    "name": "Name",
+    "namespace": "Namespace",
+    "kind": "Kind",
+    "project": "Project",
+    "sync": "Sync",
+    "health": "Health",
+    "status": "Status",
+    "source": "Source",
+    "sourceCount": "{{count}} sources",
+    "revision": "Revision",
+    "destination": "Destination",
+    "destinations": "Destinations",
+    "autoSync": "Auto-sync",
+    "lastSync": "Last sync",
+    "reconciledAt": "Last compared",
+    "phase": "Phase",
+    "initiatedBy": "Initiated by",
+    "automated": "Automated",
+    "started": "Started",
+    "finished": "Finished",
+    "message": "Message",
+    "syncOptions": "Sync options",
+    "retry": "Retry",
+    "retryLimit": "Up to {{count}} times",
+    "repository": "Repository",
+    "pathOrChart": "Path or chart",
+    "ref": "Reference \"{{ref}}\"",
+    "targetRevision": "Target revision",
+    "syncedRevision": "Synced revision",
+    "wave": "Wave",
+    "result": "Result",
+    "id": "ID",
+    "deployed": "Deployed",
+    "duration": "Duration",
+    "seconds": "{{count}} s",
+    "description": "Description",
+    "sourceRepos": "Source repositories",
+    "generators": "Generators",
+    "healthMessage": "Health reason",
+    "parentApp": "Managed by",
+    "scope": "Scope",
+    "underSecond": "< 1 s"
+  },
+  "sync": {
+    "synced": "Synced",
+    "outOfSync": "OutOfSync",
+    "unknown": "Unknown",
+    "syncing": "Syncing"
+  },
+  "health": {
+    "healthy": "Healthy",
+    "progressing": "Progressing",
+    "suspended": "Suspended",
+    "degraded": "Degraded",
+    "missing": "Missing",
+    "unknown": "Unknown"
+  },
+  "autoSync": {
+    "on": "On",
+    "off": "Off",
+    "prune": "Prune",
+    "selfHeal": "Self-heal"
+  },
+  "actions": {
+    "refresh": "Refresh",
+    "refreshing": "Refreshing…",
+    "refreshHint": "Compare the live state with the target revision again.",
+    "hardRefresh": "Hard refresh",
+    "hardRefreshHint": "Regenerate manifests without the cache, then compare.",
+    "refreshRequested": "Refresh requested for {{name}}.",
+    "refreshFailed": "Unable to request a refresh.",
+    "sync": "Sync",
+    "syncing": "Syncing…",
+    "syncRequested": "Sync started for {{name}}.",
+    "syncFailed": "Unable to start the sync.",
+    "terminate": "Terminate",
+    "terminateRequested": "Terminating the operation on {{name}}.",
+    "terminateFailed": "Unable to terminate the operation.",
+    "operationRunning": "An operation is already running.",
+    "openInArgo": "Open in Argo CD",
+    "cancel": "Cancel",
+    "refreshApp": "Refresh app"
+  },
+  "syncDialog": {
+    "title": "Sync {{name}}",
+    "description": "Argo CD applies every source at its target revision. The sync runs as the Application's controller, with the project's restrictions.",
+    "prune": "Prune",
+    "pruneHint": "Delete resources that are no longer in the source.",
+    "options": "Sync options from the Application: {{options}}"
+  },
+  "notice": {
+    "operationFailed": "The last operation failed: {{message}}"
+  },
+  "resourcesTab": {
+    "healthNote": "Argo CD keeps per-resource health outside the Application (resourceHealthSource: appTree). Open a resource to see its state.",
+    "prune": "Needs pruning",
+    "hook": "Hook",
+    "needsAttention": "Needs attention",
+    "cause": "reason for the Application's health",
+    "healthNoteCause": "Argo CD keeps per-resource health outside the Application (resourceHealthSource: appTree). The resource it names as the reason for the Application's health is marked and listed first; open a resource to see its state."
+  },
+  "history": {
+    "empty": "No deployments recorded yet.",
+    "partialNote": "Argo CD records only full syncs in History, so this partial sync is not listed there.",
+    "dryRunNote": "Dry runs change nothing and are not recorded in History.",
+    "latestPartial": "The latest sync ({{revision}}, {{when}}, by {{by}}) is not listed: it synced selected resources only, and Argo CD records only full syncs here.",
+    "latestDryRun": "The latest operation ({{when}}, by {{by}}) was a dry run, which Argo CD does not record here."
+  },
+  "list": {
+    "synced": "Synced: {{count}}",
+    "outOfSync": "OutOfSync: {{count}}",
+    "unhealthy": "Not healthy: {{count}}",
+    "total": "Total: {{count}}",
+    "filterOutOfSync": "Out of sync",
+    "filterUnhealthy": "Not healthy",
+    "empty": "No resources found.",
+    "noneMatching": "Nothing matches this filter.",
+    "unavailable": "Argo CD is not available",
+    "missingCrd": "This cluster does not have the CustomResourceDefinition below.",
+    "installationGuide": "Argo CD getting started guide"
+  },
+  "appSet": {
+    "ok": "OK",
+    "error": "Error"
+  },
+  "trackedTab": {
+    "title": "Argo CD",
+    "notManaged": "Argo CD does not manage this resource.",
+    "appMissing": "Argo CD Application {{name}} manages this resource, but you cannot see it or it no longer exists.",
+    "managedBy": "Managed by",
+    "resourceSync": "This resource",
+    "notInApp": "Not listed in the Application",
+    "appSync": "Application sync",
+    "appHealth": "Application health",
+    "driftNote": "Changes made here stay until the next sync from Git, and the Application shows OutOfSync. Make lasting changes in the Application's source.",
+    "selfHealNote": "Self-heal is on: Argo CD reverts changes made here to match the Application's source."
+  },
+  "settings": {
+    "title": "Argo CD",
+    "url": "Argo CD URL",
+    "urlHint": "Base URL of the Argo CD web interface, used for \"Open in Argo CD\" links. Leave empty to hide them.",
+    "urlInvalid": "Enter an http:// or https:// URL.",
+    "save": "Save"
+  },
+  "common": {
+    "yes": "Yes",
+    "no": "No",
+    "none": "None",
+    "loading": "Loading…"
+  },
+  "lastSyncTab": {
+    "none": "No operation has run on this Application yet.",
+    "full": "All resources",
+    "partial": "Selected resources only ({{count}})",
+    "hook": "{{type}} hook: {{phase}}"
+  }
+}

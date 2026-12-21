@@ -13,14 +13,15 @@ This repository contains the official plugins, the [plugin SDK](packages/plugin-
 
 ## Available plugins
 
-| Plugin                                                     | Description                                                                                                 |
-| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| [Admission Policies](plugins/admission-policies/README.md) | List admission webhooks and admission policies in one table.                                                |
-| [cert-manager](plugins/cert-manager/README.md)             | Manage certificates, issuers, certificate requests, and ACME resources.                                     |
-| [External Secrets](plugins/external-secrets/README.md)     | Follow External Secrets Operator sync status, secret stores and the secrets that use them, and force syncs. |
-| [Flux CD](plugins/flux/README.md)                          | Monitor and manage Flux CD Kustomizations, Helm releases, and sources.                                      |
-| [Gateway API](plugins/gateway-plugin/README.md)            | Manage Gateways, HTTPRoutes, BackendTLSPolicies, and ReferenceGrants.                                       |
-| [Resource Map](plugins/resource-map/README.md)             | Visualize Kubernetes resource relationships and health, grouped by namespace or node.                       |
+| Plugin                                                     | Description                                                                                                                |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| [Admission Policies](plugins/admission-policies/README.md) | List admission webhooks and admission policies in one table.                                                               |
+| [Argo CD](plugins/argocd/README.md)                        | Follow and operate Argo CD Applications: sync and health status, history, managed resources, and sync and refresh actions. |
+| [cert-manager](plugins/cert-manager/README.md)             | Manage certificates, issuers, certificate requests, and ACME resources.                                                    |
+| [External Secrets](plugins/external-secrets/README.md)     | Follow External Secrets Operator sync status, secret stores and the secrets that use them, and force syncs.                |
+| [Flux CD](plugins/flux/README.md)                          | Monitor and manage Flux CD Kustomizations, Helm releases, and sources.                                                     |
+| [Gateway API](plugins/gateway-plugin/README.md)            | Manage Gateways, HTTPRoutes, BackendTLSPolicies, and ReferenceGrants.                                                      |
+| [Resource Map](plugins/resource-map/README.md)             | Visualize Kubernetes resource relationships and health, grouped by namespace or node.                                      |
 
 ## Create a plugin
 
